@@ -1,0 +1,15 @@
+{
+  "id": "sess_1785189246901_fd2e73",
+  "task": "Persistent session test",
+  "messages": [],
+  "cost_entries": [],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 0,
+  "total_tokens_out": 0,
+  "created_at": 1785189246.90179,
+  "updated_at": 1785189246.90179,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

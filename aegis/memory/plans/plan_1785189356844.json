@@ -1,0 +1,60 @@
+{
+  "task": "Check disk space",
+  "summary": "To check disk space, we will create a Python script using the psutil library to retrieve and display disk usage information for all partitions. The approach involves installing the necessary package, defining a function to fetch disk data, and executing it with proper output formatting, ensuring cross-platform compatibility and error handling.",
+  "steps": [
+    {
+      "id": 1,
+      "description": "Install the psutil package using pip to enable cross-platform disk space checking.",
+      "files": [],
+      "risk": "low",
+      "estimated_seconds": 30,
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "description": "Create a new Python script named 'check_disk_space.py' in the project root directory.",
+      "files": [
+        "check_disk_space.py"
+      ],
+      "risk": "low",
+      "estimated_seconds": 30,
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "description": "In the script, import psutil and implement a function 'get_disk_space' that returns disk usage details (total, used, free space) for all mounted partitions.",
+      "files": [
+        "check_disk_space.py"
+      ],
+      "risk": "low",
+      "estimated_seconds": 30,
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "description": "Add a main execution block to call 'get_disk_space', format the results as a human-readable table, and include error handling for access issues.",
+      "files": [
+        "check_disk_space.py"
+      ],
+      "risk": "low",
+      "estimated_seconds": 30,
+      "status": "pending"
+    }
+  ],
+  "files_to_modify": [],
+  "files_to_create": [
+    "check_disk_space.py"
+  ],
+  "dependencies": [
+    "psutil"
+  ],
+  "risks": [
+    "Permission denied errors may occur when accessing system or protected partitions without elevated privileges.",
+    "Cross-platform path variations could lead to incorrect partition identification if not handled properly.",
+    "The script might fail on systems with non-standard disk configurations or virtual filesystems."
+  ],
+  "estimated_total_seconds": 120,
+  "confidence": 0.85,
+  "created_at": 1785189356.8441896,
+  "approved": false
+}

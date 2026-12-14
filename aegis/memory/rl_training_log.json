@@ -1,0 +1,1475 @@
+{
+  "episodes": [
+    {
+      "episode": 1,
+      "total_reward": 224.0,
+      "steps": 20,
+      "mean_reward": 11.2,
+      "action_history": [
+        {
+          "step": 1,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 2,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 3,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 4,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 5,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 6,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 7,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 8,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 9,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 10,
+          "action_idx": "10",
+          "action_name": "uname",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 11,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 12,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        },
+        {
+          "step": 13,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 14,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 15,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 16,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 17,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 18,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 19,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 20,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        }
+      ],
+      "wall_time": 5.906000000075437
+    },
+    {
+      "episode": 2,
+      "total_reward": 233.0,
+      "steps": 20,
+      "mean_reward": 11.65,
+      "action_history": [
+        {
+          "step": 1,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 2,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 3,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        },
+        {
+          "step": 4,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 5,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 6,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 7,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 8,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 9,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 10,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 11,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 12,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 13,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 14,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 15,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 16,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 17,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 18,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 19,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 20,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": -5.0,
+          "rc": 1
+        }
+      ],
+      "wall_time": 5.765999999945052
+    },
+    {
+      "episode": 3,
+      "total_reward": 192.0,
+      "steps": 20,
+      "mean_reward": 9.6,
+      "action_history": [
+        {
+          "step": 1,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 2,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 3,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 4,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 5,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 6,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 7,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 8,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 9,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 10,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 11,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 12,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 13,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 14,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 15,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 16,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 17,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 18,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 19,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 20,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        }
+      ],
+      "wall_time": 5.531000000075437
+    },
+    {
+      "episode": 4,
+      "total_reward": 200.0,
+      "steps": 20,
+      "mean_reward": 10.0,
+      "action_history": [
+        {
+          "step": 1,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 2,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 3,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 4,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        },
+        {
+          "step": 5,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 6,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 7,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 8,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        },
+        {
+          "step": 9,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 10,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 11,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 12,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 13,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 14,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 15,
+          "action_idx": "21",
+          "action_name": "find_python",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 16,
+          "action_idx": "14",
+          "action_name": "write_marker",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 17,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 18,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 19,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 20,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        }
+      ],
+      "wall_time": 13.640999999945052
+    },
+    {
+      "episode": 5,
+      "total_reward": 196.0,
+      "steps": 20,
+      "mean_reward": 9.8,
+      "action_history": [
+        {
+          "step": 1,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 2,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 3,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 4,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 5,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 6,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 7,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 8,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 9,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 10,
+          "action_idx": "21",
+          "action_name": "find_python",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 11,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 12,
+          "action_idx": "10",
+          "action_name": "uname",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 13,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 14,
+          "action_idx": "18",
+          "action_name": "pip_check",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 15,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 16,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 17,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 18,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 19,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 20,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        }
+      ],
+      "wall_time": 10.797000000020489
+    },
+    {
+      "episode": 6,
+      "total_reward": 1114.0,
+      "steps": 100,
+      "mean_reward": 11.14,
+      "action_history": [
+        {
+          "step": 1,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 2,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 3,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 4,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 5,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 6,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 7,
+          "action_idx": "10",
+          "action_name": "uname",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 8,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 9,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 10,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 11,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 12,
+          "action_idx": "21",
+          "action_name": "find_python",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 13,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 14,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 15,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 16,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 17,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 18,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 19,
+          "action_idx": "6",
+          "action_name": "top_cpu",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 20,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 21,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 22,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 23,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 24,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 25,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        },
+        {
+          "step": 26,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 27,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 28,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 29,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 30,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 31,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 32,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 33,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 34,
+          "action_idx": "21",
+          "action_name": "find_python",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 35,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 36,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 37,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 38,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 39,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 40,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 41,
+          "action_idx": "9",
+          "action_name": "whoami",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 42,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 43,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 44,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 45,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 46,
+          "action_idx": "21",
+          "action_name": "find_python",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 47,
+          "action_idx": "14",
+          "action_name": "write_marker",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 48,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 49,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 50,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 51,
+          "action_idx": "10",
+          "action_name": "uname",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 52,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 53,
+          "action_idx": "21",
+          "action_name": "find_python",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 54,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 55,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 56,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 57,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 58,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 59,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 60,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 61,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 62,
+          "action_idx": "17",
+          "action_name": "python_eval",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 63,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 64,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 65,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 66,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 67,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 68,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 69,
+          "action_idx": "13",
+          "action_name": "mkdir_tmp",
+          "reward": -1.0,
+          "rc": 0
+        },
+        {
+          "step": 70,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 71,
+          "action_idx": "7",
+          "action_name": "ps_list",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 72,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 73,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 74,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 75,
+          "action_idx": "11",
+          "action_name": "uptime",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 76,
+          "action_idx": "20",
+          "action_name": "env_vars",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 77,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 78,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 79,
+          "action_idx": "2",
+          "action_name": "ls_project",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 80,
+          "action_idx": "0",
+          "action_name": "noop",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 81,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 82,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 83,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 84,
+          "action_idx": "8",
+          "action_name": "net_listening",
+          "reward": 14.0,
+          "rc": 0
+        },
+        {
+          "step": 85,
+          "action_idx": "22",
+          "action_name": "git_status",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 86,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 87,
+          "action_idx": "16",
+          "action_name": "wc_lines",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 88,
+          "action_idx": "15",
+          "action_name": "cat_file",
+          "reward": 20.0,
+          "rc": 0
+        },
+        {
+          "step": 89,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 90,
+          "action_idx": "5",
+          "action_name": "free_memory",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 91,
+          "action_idx": "1",
+          "action_name": "ls_home",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 92,
+          "action_idx": "4",
+          "action_name": "df_disk",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 93,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 94,
+          "action_idx": "24",
+          "action_name": "file_edit",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 95,
+          "action_idx": "3",
+          "action_name": "cat_config",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 96,
+          "action_idx": "19",
+          "action_name": "server_test",
+          "reward": 15.0,
+          "rc": 0
+        },
+        {
+          "step": 97,
+          "action_idx": "10",
+          "action_name": "uname",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 98,
+          "action_idx": "10",
+          "action_name": "uname",
+          "reward": 10.0,
+          "rc": 0
+        },
+        {
+          "step": 99,
+          "action_idx": "23",
+          "action_name": "syntax_check",
+          "reward": -5.0,
+          "rc": 1
+        },
+        {
+          "step": 100,
+          "action_idx": "12",
+          "action_name": "touch_file",
+          "reward": -1.0,
+          "rc": 0
+        }
+      ],
+      "wall_time": 47.20299999997951
+    }
+  ],
+  "summary": {
+    "total_episodes": 1,
+    "avg_reward": 1114.0,
+    "best_episode": 6,
+    "best_reward": 1114.0,
+    "worst_episode": 6,
+    "worst_reward": 1114.0,
+    "total_modifications": 0,
+    "reward_history": [
+      224.0,
+      233.0,
+      192.0,
+      200.0,
+      196.0,
+      1114.0
+    ]
+  }
+}

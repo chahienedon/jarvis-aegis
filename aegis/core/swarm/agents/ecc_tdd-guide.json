@@ -1,0 +1,21 @@
+{
+  "name": "ecc_tdd-guide",
+  "display_name": "tdd-guide",
+  "tier": "creative",
+  "tier_name": "Creative",
+  "description": "Test-driven development workflow enforcement",
+  "capabilities": [
+    "test_driven_development",
+    "red_green_refactor",
+    "coverage_enforcement"
+  ],
+  "when_to_use": "New features, bug fixes, refactoring requiring TDD",
+  "ecc_origin": true,
+  "ecc_agent_id": "tdd-guide",
+  "max_concurrent": 3,
+  "timeout_seconds": 300,
+  "retry_attempts": 2,
+  "tools": [
+    "*"
+  ]
+}

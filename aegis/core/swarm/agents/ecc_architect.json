@@ -1,0 +1,21 @@
+{
+  "name": "ecc_architect",
+  "display_name": "architect",
+  "tier": "creative",
+  "tier_name": "Creative",
+  "description": "System design and scalability architecture",
+  "capabilities": [
+    "system_design",
+    "scalability",
+    "tech_stack_selection"
+  ],
+  "when_to_use": "Architectural decisions, system design, scalability planning",
+  "ecc_origin": true,
+  "ecc_agent_id": "architect",
+  "max_concurrent": 3,
+  "timeout_seconds": 300,
+  "retry_attempts": 2,
+  "tools": [
+    "*"
+  ]
+}

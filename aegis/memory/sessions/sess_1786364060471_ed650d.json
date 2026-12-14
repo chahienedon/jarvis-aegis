@@ -1,0 +1,30 @@
+{
+  "id": "sess_1786364060471_ed650d",
+  "task": "what is 2+2?",
+  "messages": [],
+  "cost_entries": [
+    {
+      "model": "llama-3.1-8b-instant",
+      "tokens_in": 203,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "timestamp": 1786364181.7197137
+    },
+    {
+      "model": "llama-3.1-8b-instant",
+      "tokens_in": 203,
+      "tokens_out": 6,
+      "cost_usd": 0.0,
+      "timestamp": 1786364202.3455393
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 406,
+  "total_tokens_out": 6,
+  "created_at": 1786364060.4723153,
+  "updated_at": 1786364202.3455393,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

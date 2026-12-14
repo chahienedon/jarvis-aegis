@@ -1,0 +1,15 @@
+{
+  "id": "sess_1785112525823_bf0d33",
+  "task": "Test session creation",
+  "messages": [],
+  "cost_entries": [],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 0,
+  "total_tokens_out": 0,
+  "created_at": 1785112525.825775,
+  "updated_at": 1785112525.825775,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

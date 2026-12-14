@@ -1,0 +1,13 @@
+{
+  "task": "Check disk space",
+  "summary": "Plan generation failed: No provider available for plan generation. Proceeding with manual analysis.",
+  "steps": [],
+  "files_to_modify": [],
+  "files_to_create": [],
+  "dependencies": [],
+  "risks": [],
+  "estimated_total_seconds": 0,
+  "confidence": 0.5,
+  "created_at": 1785189257.8774061,
+  "approved": false
+}

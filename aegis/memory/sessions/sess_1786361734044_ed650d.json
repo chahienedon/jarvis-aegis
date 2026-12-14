@@ -1,0 +1,30 @@
+{
+  "id": "sess_1786361734044_ed650d",
+  "task": "what is 2+2?",
+  "messages": [],
+  "cost_entries": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 203,
+      "tokens_out": 5,
+      "cost_usd": 0.0,
+      "timestamp": 1786361824.6418974
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 203,
+      "tokens_out": 6,
+      "cost_usd": 0.0,
+      "timestamp": 1786361864.6016676
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 406,
+  "total_tokens_out": 11,
+  "created_at": 1786361734.0459814,
+  "updated_at": 1786361864.602689,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

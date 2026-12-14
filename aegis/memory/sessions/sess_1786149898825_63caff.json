@@ -1,0 +1,23 @@
+{
+  "id": "sess_1786149898825_63caff",
+  "task": "say hello",
+  "messages": [],
+  "cost_entries": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 202,
+      "tokens_out": 1,
+      "cost_usd": 0.0,
+      "timestamp": 1786149899.0209205
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 202,
+  "total_tokens_out": 1,
+  "created_at": 1786149898.8254027,
+  "updated_at": 1786149899.0209205,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

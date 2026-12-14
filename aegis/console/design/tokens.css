@@ -1,0 +1,155 @@
+/* ============================================================
+   J.A.R.V.I.S — Aegis Operator Console Design Tokens
+   Schema: Open Design 4-layer (A1-identity, A1-structure, A2, B-slot)
+   Reference: DESIGN.md
+   ============================================================ */
+:root {
+
+  /* ----------------------------------------------------------
+     A1 — IDENTITY (required — the token is the brand)
+     These tokens define the irreducible brand identity.
+     Every brand MUST set these. No defaults.
+     ---------------------------------------------------------- */
+  --bg:              #0a0b0d;  /* Deepest space canvas */
+  --fg:              #EDEEF0;  /* Primary white text */
+  --accent:          #E8A33D;  /* Amber — the J.A.R.V.I.S glow */
+  --font-display:    "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body:       "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* ----------------------------------------------------------
+     A1 — STRUCTURE (required — no cross-brand default)
+     These tokens are required but have no sensible default
+     across different brands.
+     ---------------------------------------------------------- */
+  --text-xs:         9.5px;
+  --text-sm:         10px;
+  --text-base:       11.5px;
+  --text-md:         12px;
+  --text-lg:         13px;
+  --text-xl:         16px;
+  --text-2xl:        20px;
+  --text-3xl:        24px;
+  --text-4xl:        30px;
+
+  --leading-body:    1.5;
+  --leading-tight:   1.2;
+  --tracking-display: -0.02em;
+  --tracking-label:   0.06em;
+  --tracking-chip:    0.10em;
+
+  --section-y-desktop:  24px;
+  --section-y-tablet:   20px;
+  --section-y-phone:    16px;
+
+  --container-max:             1400px;
+  --container-gutter-desktop:  24px;
+  --container-gutter-tablet:   16px;
+  --container-gutter-phone:    12px;
+
+  /* ----------------------------------------------------------
+     A2 — REQUIRED WITH FALLBACK
+     These tokens have sensible defaults in _schema/defaults.css
+     but brands SHOULD set them. Provided here for completeness.
+     ---------------------------------------------------------- */
+  --surface:        #0d0f12;  /* Primary surface (was --win) */
+  --surface-warm:   #101418;  /* Elevated cards (was --card) */
+  --surface-hot:    #0f1216;  /* Hot/interactive (was --card2) */
+  --ink:            #0a0c0f;  /* Deep inset (was --ink0) */
+
+  --fg-3:           #C9CDD3;  /* Tertiary text (was --t2) */
+  --fg-4:           #9AA0A8;  /* Caption/label (was --t3) */
+  --fg-5:           #8b9098;  /* Placeholder  (was --t4) */
+  --fg-6:           #7f858e;  /* Low contrast (was --t5) */
+  --fg-7:           #5F656E;  /* Muted labels (was --t6) */
+  --fg-8:           #4a5058;  /* Decorative   (was --t7) */
+
+  --border:         rgba(255,255,255,0.09);  /* Strong (was --line2) */
+  --border-soft:    rgba(255,255,255,0.06);  /* Subtle (was --line) */
+
+  --accent-on:      #0a0b0d;  /* Text on accent bg */
+  --accent-hi:      #FFCB6B;  /* Hover accent (was --amber-hi) */
+  --accent-lo:      #F2C27B;  /* Low-key accent (was --amber-lo) */
+
+  --success:        #46D07E;  /* Green — OK */
+  --warn:           #E8A33D;  /* Amber — warning */
+  --danger:         #F0574C;  /* Red — error */
+  --info:           #7C96C4;  /* Blue — info */
+
+  --font-mono:      "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --motion-fast:    100ms;
+  --motion-base:    200ms;
+  --motion-slow:    300ms;
+  --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  --space-1:        4px;
+  --space-2:        8px;
+  --space-3:        12px;
+  --space-4:        16px;
+  --space-6:        24px;
+  --space-8:        32px;
+  --space-12:       48px;
+
+  --radius-sm:      6px;
+  --radius-md:      10px;
+  --radius-lg:      14px;
+  --radius-pill:    999px;
+
+  /* ----------------------------------------------------------
+     B — SLOT (optional, alias to A1/A2 when not set)
+     Named slots that alias to A1 siblings when not explicitly set.
+     ---------------------------------------------------------- */
+  --fg-2:           var(--fg-3, #D4D7Dc);  /* Secondary text (was --t1) */
+  --surface-warm-2: var(--surface-hot);
+  --border-strong:  var(--border);
+  --border-subtle:  var(--border-soft);
+
+  --elev-flat:      0 0 0 1px var(--border-soft);
+  --elev-ring:      0 0 0 1px var(--border);
+  --elev-raised:    0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04);
+  --focus-ring:     0 0 0 3px rgba(232,163,61,0.3);
+  --glow-amber:     0 2px 8px rgba(232,163,61,0.3);
+
+  --space-section:  var(--space-6);
+  --space-inset:    var(--space-4);
+  --space-stack:    var(--space-3);
+  --space-inline:   var(--space-2);
+
+  /* ----------------------------------------------------------
+     C — BRAND EXTENSION (brand-specific tokens)
+     Allowlisted within this brand only.
+     ---------------------------------------------------------- */
+  --cream:          #F6DFB4;
+  --rail:           #0b0d10;
+  --bar-bg:         linear-gradient(#15181d, #111418);
+  --bar-height:     42px;
+  --nav-width:      246px;
+  --vitals-width:   314px;
+  --history-width:  320px;
+  --status-bar-h:   36px;
+
+  /* Legacy aliases — backward compat with old JARVIS CSS */
+  --t0:             var(--fg);
+  --t1:             var(--fg-2, #D4D7Dc);
+  --t2:             var(--fg-3);
+  --t3:             var(--fg-4);
+  --t4:             var(--fg-5);
+  --t5:             var(--fg-6);
+  --t6:             var(--fg-7);
+  --t7:             var(--fg-8);
+  --line:           var(--border-soft);
+  --line2:          var(--border);
+  --win:            var(--surface);
+  --card:           var(--surface-warm);
+  --card2:          var(--surface-hot);
+  --ink0:           var(--ink);
+  --bg2:            var(--surface);   /* UI Designer view uses --bg2 */
+  --sans:           var(--font-body);
+  --mono:           var(--font-mono);
+  --amber:          var(--accent);
+  --amber-hi:       var(--accent-hi);
+  --amber-lo:       var(--accent-lo);
+  --green:          var(--success);
+  --red:            var(--danger);
+  --blue:           var(--info);
+}

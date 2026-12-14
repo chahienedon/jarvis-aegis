@@ -1,0 +1,25 @@
+{
+  "date": "2026-08-11",
+  "summary": {
+    "total_requests": 14,
+    "successful": 13,
+    "failed": 1,
+    "new_tools_created": 0,
+    "tools_reused": 13,
+    "avg_attempts": 0.93
+  },
+  "tools_created": [],
+  "top_tasks": [
+    "Check system",
+    "Check health",
+    "Test",
+    "Test health"
+  ],
+  "errors": [
+    {
+      "task": "Check system",
+      "error": "All providers failed. Last error: Provider ollama failed: Could not reach the local Ollama server at http://localhost:11434/api/generate. Start it with `ollama serve` and pull the model with `ollama p",
+      "timestamp": "2026-08-11T11:19:39+00:00"
+    }
+  ]
+}

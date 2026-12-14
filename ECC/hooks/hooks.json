@@ -1,0 +1,62 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "id": "pre:bash:dispatcher",
+        "matcher": "Bash",
+        "hooks": [{"type": "command", "command": "echo 'Pre-bash hook'"}],
+        "description": "Consolidated Bash preflight dispatcher"
+      },
+      {
+        "id": "pre:write:doc-file-warning",
+        "matcher": "Write",
+        "hooks": [{"type": "command", "command": "echo 'Doc file warning'"}],
+        "description": "Doc file warning"
+      },
+      {
+        "id": "pre:edit-write:suggest-compact",
+        "matcher": "Edit|Write",
+        "hooks": [{"type": "command", "command": "echo 'Suggest compact'"}],
+        "description": "Suggest manual compaction"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "id": "post:dispatcher:sync",
+        "matcher": "*",
+        "hooks": [{"type": "command", "command": "echo 'Post tool sync'"}],
+        "description": "Run synchronous PostToolUse hooks"
+      }
+    ],
+    "SessionStart": [
+      {
+        "id": "session:start",
+        "matcher": "*",
+        "hooks": [{"type": "command", "command": "echo 'Session start'"}],
+        "description": "Load previous context"
+      }
+    ],
+    "Stop": [
+      {
+        "id": "stop:format-typecheck",
+        "matcher": "*",
+        "hooks": [{"type": "command", "command": "echo 'Format typecheck'"}],
+        "description": "Batch format and typecheck"
+      },
+      {
+        "id": "stop:session-end",
+        "matcher": "*",
+        "hooks": [{"type": "command", "command": "echo 'Session end'"}],
+        "description": "Persist session state"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "id": "session:end:marker",
+        "matcher": "*",
+        "hooks": [{"type": "command", "command": "echo 'Session end marker'"}],
+        "description": "Session end lifecycle marker"
+      }
+    ]
+  }
+}

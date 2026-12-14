@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Aegis runtime artifacts
+logs/*.log
+memory/tools_index.json
+memory/api_keys.json
+memory/providers.json
+memory/model.json
+memory/*.bak
+.aegis_tmp/
+
+# Dynamically synthesized tools keep their source but drop caches
+tools/__pycache__/
+
+# Environment secrets
+.env
+.env.*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

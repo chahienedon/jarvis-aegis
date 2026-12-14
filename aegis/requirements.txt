@@ -1,0 +1,41 @@
+# =============================================================================
+# Aegis runtime dependencies
+# Install with:  pip install -r requirements.txt
+# =============================================================================
+
+# --- Core (required) ---------------------------------------------------------
+PyYAML>=6.0            # config.yaml parsing
+requests>=2.31         # synchronous HTTP (tools/web_search, health checks)
+aiohttp>=3.9           # async HTTP to the local Ollama server (core/brain)
+psutil>=5.9            # cross-platform CPU / RAM / disk metrics
+python-dotenv>=1.0     # .env file loading for API keys
+
+# --- Web search tool (optional but recommended) ------------------------------
+duckduckgo-search>=6.1 ; python_version >= "3.8"
+
+# --- News aggregator (optional) ----------------------------------------------
+feedparser>=6.0        # tools/aggregate_news.py
+
+# --- WebSocket support -------------------------------------------------------
+websockets>=12.0       # core/ws_server.py
+
+# --- Windows GUI automation (install only on Windows) ------------------------
+pyautogui>=0.9.54 ; sys_platform == "win32"
+pywinauto>=0.6.8 ; sys_platform == "win32"
+pygetwindow>=0.0.9 ; sys_platform == "win32"
+
+# --- RAG / Voice / Cognitive Stack -----------------------------------------
+chromadb>=0.4          # core/cognitive_memory.py
+faster-whisper>=0.10   # voice.py
+piper-tts>=1.0         # voice.py
+sounddevice>=0.4       # voice.py
+numpy>=1.24            # voice.py
+
+# --- Optional: providers / browser / vision (install on demand) --------------
+# groq>=0.10             # core/providers.py (GroqProvider)
+# selenium>=4.0          # tools/browser_control.py
+# Pillow>=10.0           # tools/file_analyzer.py, tools/input_control.py
+
+# --- Reinforcement Learning (rl_train.py, core/rl_*.py) ---------------------
+gymnasium>=0.29         # Custom RL environment framework
+numpy>=1.24             # Numeric observation encoding

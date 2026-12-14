@@ -1,0 +1,64 @@
+{
+  "id": "bce3134a",
+  "goal": "test mission",
+  "steps": [
+    {
+      "id": "9764494b",
+      "title": "Analyze requirements",
+      "description": "Break down the goal: test mission",
+      "command": "Analyze what is needed to accomplish: test mission",
+      "status": "pending",
+      "result": "",
+      "error": "",
+      "approved_by_user": false,
+      "created_at": 1784858636.9140851,
+      "started_at": 0.0,
+      "completed_at": 0.0
+    },
+    {
+      "id": "e85ea2a0",
+      "title": "Prepare environment",
+      "description": "Check prerequisites and set up",
+      "command": "Check system state and prepare for execution",
+      "status": "pending",
+      "result": "",
+      "error": "",
+      "approved_by_user": false,
+      "created_at": 1784858636.9140851,
+      "started_at": 0.0,
+      "completed_at": 0.0
+    },
+    {
+      "id": "c6416974",
+      "title": "Execute core task",
+      "description": "Implement the main solution",
+      "command": "test mission",
+      "status": "pending",
+      "result": "",
+      "error": "",
+      "approved_by_user": false,
+      "created_at": 1784858636.9140851,
+      "started_at": 0.0,
+      "completed_at": 0.0
+    },
+    {
+      "id": "a68d1722",
+      "title": "Verify results",
+      "description": "Test and validate the output",
+      "command": "Verify the result is correct and complete",
+      "status": "pending",
+      "result": "",
+      "error": "",
+      "approved_by_user": false,
+      "created_at": 1784858636.9140851,
+      "started_at": 0.0,
+      "completed_at": 0.0
+    }
+  ],
+  "status": "awaiting_approval",
+  "result": "",
+  "created_at": 1784858636.8851547,
+  "started_at": 0.0,
+  "completed_at": 0.0,
+  "current_step_index": 0
+}

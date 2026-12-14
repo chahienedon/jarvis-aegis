@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis News Aggregator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0e17;--bg2:#111827;--bg3:#1a2332;
+  --card:rgba(17,24,39,0.7);--card-hover:rgba(26,35,50,0.9);
+  --accent:#6366f1;--accent2:#818cf8;--accent-glow:rgba(99,102,241,0.15);
+  --green:#10b981;--orange:#f59e0b;--pink:#ec4899;--cyan:#06b6d4;
+  --text:#f1f5f9;--muted:#94a3b8;--dim:#475569;
+  --border:rgba(148,163,184,0.08);--glass:rgba(255,255,255,0.03);
+  --radius:12px;--radius-lg:16px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ---- ANIMATED BG ---- */
+.bg-pattern{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.4}
+.bg-pattern::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(ellipse at 30% 20%,rgba(99,102,241,0.08) 0%,transparent 50%),
+             radial-gradient(ellipse at 70% 80%,rgba(236,72,153,0.06) 0%,transparent 50%);
+  animation:bgDrift 20s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:translate(0,0)}to{transform:translate(-3%,2%)}}
+
+/* ---- LAYOUT ---- */
+.app{display:flex;min-height:100vh;position:relative;z-index:1}
+.sidebar{width:260px;background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:10;transition:transform .3s}
+.main{flex:1;margin-left:260px;display:flex;flex-direction:column;min-height:100vh}
+
+/* ---- SIDEBAR ---- */
+.sb-logo{padding:0 20px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.sb-logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--pink));
+  display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff}
+.sb-logo-text{font:700 16px 'Inter',sans-serif;color:var(--text)}
+.sb-logo-sub{font:400 10px 'Inter',sans-serif;color:var(--muted);margin-top:1px}
+.sb-section{padding:16px 20px 8px;font:600 10px 'Inter',sans-serif;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.sb-cat{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:all .15s;
+  border-left:3px solid transparent;color:var(--muted);font:500 13px 'Inter',sans-serif}
+.sb-cat:hover{background:var(--glass);color:var(--text)}
+.sb-cat.active{background:var(--accent-glow);color:var(--accent2);border-left-color:var(--accent)}
+.sb-cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sb-cat-count{margin-left:auto;font:600 11px 'Inter',sans-serif;color:var(--dim);
+  background:var(--glass);padding:2px 8px;border-radius:10px}
+.sb-stats{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border)}
+.sb-stat{display:flex;justify-content:space-between;padding:4px 0;font:400 12px 'Inter',sans-serif;color:var(--muted)}
+.sb-stat-val{font-weight:600;color:var(--text)}
+
+/* ---- HEADER ---- */
+.header{padding:20px 32px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--border);
+  background:rgba(11,14,23,0.8);backdrop-filter:blur(20px);position:sticky;top:0;z-index:5}
+.search-box{flex:1;max-width:480px;position:relative}
+.search-box input{width:100%;padding:11px 16px 11px 40px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--bg3);color:var(--text);font:400 13px 'Inter',sans-serif;outline:none;transition:all .2s}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.header-actions{display:flex;gap:8px;margin-left:auto}
+.h-btn{padding:8px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--glass);
+  color:var(--muted);cursor:pointer;font:500 12px 'Inter',sans-serif;transition:all .15s;display:flex;align-items:center;gap:6px}
+.h-btn:hover{background:var(--accent-glow);color:var(--accent2);border-color:var(--accent)}
+.h-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.h-btn.primary:hover{background:var(--accent2)}
+.sb-toggle{display:none;padding:8px;border:none;background:none;color:var(--text);cursor:pointer;font-size:20px}
+
+/* ---- CONTENT ---- */
+.content{flex:1;padding:24px 32px}
+.content-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.content-title{font:700 24px 'Inter',sans-serif}
+.content-count{font:400 13px 'Inter',sans-serif;color:var(--muted)}
+
+/* ---- SKELETON ---- */
+.skeleton-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.skeleton-card{background:var(--card);border-radius:var(--radius-lg);padding:20px;border:1px solid var(--border);animation:shimmer 1.5s infinite}
+.skeleton-badge{width:60px;height:20px;border-radius:10px;background:var(--glass);margin-bottom:12px}
+.skeleton-title{width:80%;height:16px;border-radius:6px;background:var(--glass);margin-bottom:8px}
+.skeleton-title2{width:60%;height:16px;border-radius:6px;background:var(--glass);margin-bottom:12px}
+.skeleton-meta{width:40%;height:12px;border-radius:6px;background:var(--glass);margin-bottom:12px}
+.skeleton-text{width:100%;height:12px;border-radius:6px;background:var(--glass);margin-bottom:6px}
+.skeleton-text2{width:70%;height:12px;border-radius:6px;background:var(--glass)}
+@keyframes shimmer{0%{opacity:1}50%{opacity:0.5}100%{opacity:1}}
+
+/* ---- CARDS ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--radius-lg);padding:20px;border:1px solid var(--border);
+  transition:all .3s cubic-bezier(.4,0,.2,1);cursor:default;display:flex;flex-direction:column;gap:12px;
+  opacity:0;transform:translateY(12px);animation:cardIn .4s forwards;backdrop-filter:blur(10px)}
+.card:hover{transform:translateY(-4px);border-color:rgba(99,102,241,0.3);
+  box-shadow:0 12px 40px rgba(0,0,0,0.4),0 0 0 1px rgba(99,102,241,0.1)}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.card-top{display:flex;align-items:center;gap:8px}
+.badge{padding:4px 10px;border-radius:8px;font:600 10px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.5px}
+.badge-tech{background:rgba(99,102,241,0.15);color:var(--accent2)}
+.badge-business{background:rgba(16,185,129,0.15);color:var(--green)}
+.badge-science{background:rgba(236,72,153,0.15);color:var(--pink)}
+.badge-world{background:rgba(245,158,11,0.15);color:var(--orange)}
+.card-readtime{margin-left:auto;font:400 11px 'Inter',sans-serif;color:var(--dim);display:flex;align-items:center;gap:4px}
+.card-title{font:600 15px/1.45 'Inter',sans-serif}
+.card-title a{color:var(--text);text-decoration:none;transition:color .2s}
+.card-title a:hover{color:var(--accent2)}
+.card-summary{font:400 13px/1.65 'Inter',sans-serif;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-footer{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+.card-source{display:flex;align-items:center;gap:6px;font:500 12px 'Inter',sans-serif;color:var(--text)}
+.card-source-icon{width:20px;height:20px;border-radius:50%;background:var(--glass);display:flex;align-items:center;
+  justify-content:center;font:700 9px 'Inter',sans-serif;color:var(--accent2);flex-shrink:0}
+.card-date{font:400 11px 'Inter',sans-serif;color:var(--dim);margin-left:auto}
+.card-actions{display:flex;gap:4px}
+.card-action{width:28px;height:28px;border-radius:6px;border:none;background:var(--glass);color:var(--dim);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:13px}
+.card-action:hover{background:var(--accent-glow);color:var(--accent2)}
+
+/* ---- MODAL ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:700px;
+  width:100%;max-height:80vh;overflow:auto;padding:32px;position:relative;animation:modalIn .25s}
+@keyframes modalIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:8px;border:1px solid var(--border);
+  background:var(--glass);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px}
+.modal-close:hover{background:rgba(239,68,68,0.15);color:#ef4444;border-color:rgba(239,68,68,0.3)}
+.modal-badge{margin-bottom:12px}
+.modal-title{font:700 22px/1.3 'Inter',sans-serif;margin-bottom:8px}
+.modal-title a{color:var(--text);text-decoration:none}
+.modal-meta{display:flex;gap:16px;font:400 13px 'Inter',sans-serif;color:var(--muted);margin-bottom:16px}
+.modal-body{font:400 14px/1.8 'Inter',sans-serif;color:var(--muted)}
+.modal-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:10px 20px;
+  border-radius:var(--radius);background:var(--accent);color:#fff;text-decoration:none;
+  font:600 13px 'Inter',sans-serif;transition:all .15s}
+.modal-link:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* ---- FOOTER ---- */
+.footer{padding:16px 32px;border-top:1px solid var(--border);display:flex;align-items:center;gap:20px;
+  font:400 12px 'Inter',sans-serif;color:var(--dim);background:rgba(11,14,23,0.8);backdrop-filter:blur(20px)}
+.footer-stat{display:flex;align-items:center;gap:6px}
+.footer-dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.footer-right{margin-left:auto;display:flex;gap:16px}
+
+/* ---- EMPTY ---- */
+.empty{text-align:center;padding:80px 20px}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:0.3}
+.empty-text{font:500 16px 'Inter',sans-serif;color:var(--muted)}
+.empty-sub{font:400 13px 'Inter',sans-serif;color:var(--dim);margin-top:4px}
+
+/* ---- MOBILE ---- */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 24px rgba(0,0,0,0.5)}
+  .main{margin-left:0}
+  .sb-toggle{display:block}
+  .grid{grid-template-columns:1fr}
+  .content{padding:16px}
+  .header{padding:12px 16px}
+  .footer{flex-wrap:wrap;padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">A</div>
+      <div><div class="sb-logo-text">Aegis News</div><div class="sb-logo-sub">AI-Powered Aggregator</div></div>
+    </div>
+    <div class="sb-section">Categories</div>
+    <div id="sb-categories"></div>
+    <div class="sb-section">Recent Sources</div>
+    <div id="sb-sources"></div>
+    <div class="sb-stats" id="sb-stats"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="header">
+      <button class="sb-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="search" type="text" placeholder="Search articles, topics, sources...">
+      </div>
+      <div class="header-actions">
+        <button class="h-btn" onclick="loadNews()" title="Refresh">&#8635; Refresh</button>
+        <button class="h-btn primary" onclick="openAllInCategory()" title="Open all in category">Open All</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="content-header">
+        <div>
+          <div class="content-title" id="content-title">All Articles</div>
+          <div class="content-count" id="content-count"></div>
+        </div>
+      </div>
+      <div id="grid-area">
+        <div class="skeleton-grid" id="skeleton"></div>
+        <div class="grid" id="grid" style="display:none"></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-stat"><span class="footer-dot"></span> <span id="f-status">Loading...</span></div>
+      <div class="footer-right">
+        <span id="f-articles">0 articles</span>
+        <span id="f-sources">0 sources</span>
+        <span id="f-updated">--</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+let allArticles=[], activeCategory='All', allSources=new Set();
+const COLORS={Technology:'var(--accent2)',Business:'var(--green)',Science:'var(--pink)',World:'var(--orange)'};
+const BADGE={Technology:'badge-tech',Business:'badge-business',Science:'badge-science',World:'badge-world'};
+
+function renderSkeleton(){
+  let h='';for(let i=0;i<6;i++)h+='<div class="skeleton-card"><div class="skeleton-badge"></div><div class="skeleton-title"></div><div class="skeleton-title2"></div><div class="skeleton-meta"></div><div class="skeleton-text"></div><div class="skeleton-text2"></div></div>';
+  document.getElementById('skeleton').innerHTML=h;
+}
+
+function renderSidebar(){
+  const cats={};
+  allArticles.forEach(a=>{cats[a.category]=(cats[a.category]||0)+1});
+  let h='<div class="sb-cat'+(activeCategory==='All'?' active':'')+'" data-cat="All"><span class="sb-cat-dot" style="background:var(--accent)"></span>All<span class="sb-cat-count">'+allArticles.length+'</span></div>';
+  Object.keys(cats).sort().forEach(c=>{
+    h+='<div class="sb-cat'+(activeCategory===c?' active':'')+'" data-cat="'+c+'"><span class="sb-cat-dot" style="background:'+COLORS[c]+'"></span>'+c+'<span class="sb-cat-count">'+cats[c]+'</span></div>';
+  });
+  document.getElementById('sb-categories').innerHTML=h;
+  document.querySelectorAll('.sb-cat').forEach(el=>{
+    el.onclick=()=>{activeCategory=el.dataset.cat;renderSidebar();renderGrid();document.getElementById('sidebar').classList.remove('open')};
+  });
+  const srcMap={};
+  allArticles.forEach(a=>{if(a.source)srcMap[a.source]=(srcMap[a.source]||0)+1});
+  const topSrc=Object.entries(srcMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  document.getElementById('sb-sources').innerHTML=topSrc.map(([s,c])=>
+    '<div style="display:flex;align-items:center;gap:8px;padding:6px 20px;font:400 12px Inter,sans-serif;color:var(--muted)"><span style="width:20px;height:20px;border-radius:50%;background:var(--glass);display:flex;align-items:center;justify-content:center;font:700 9px Inter,sans-serif;color:var(--accent2);flex-shrink:0">'+s.charAt(0)+'</span>'+s+'<span style="margin-left:auto;font-size:11px;color:var(--dim)">'+c+'</span></div>'
+  ).join('');
+  document.getElementById('sb-stats').innerHTML=
+    '<div class="sb-stat"><span>Total Articles</span><span class="sb-stat-val">'+allArticles.length+'</span></div>'+
+    '<div class="sb-stat"><span>Sources</span><span class="sb-stat-val">'+Object.keys(srcMap).length+'</span></div>'+
+    '<div class="sb-stat"><span>Categories</span><span class="sb-stat-val">'+Object.keys(cats).length+'</span></div>';
+}
+
+function renderGrid(){
+  const q=document.getElementById('search').value.toLowerCase();
+  let filtered=allArticles;
+  if(activeCategory!=='All')filtered=filtered.filter(a=>a.category===activeCategory);
+  if(q)filtered=filtered.filter(a=>(a.title||'').toLowerCase().includes(q)||(a.summary||'').toLowerCase().includes(q)||(a.source||'').toLowerCase().includes(q));
+  document.getElementById('content-title').textContent=activeCategory==='All'?'All Articles':activeCategory;
+  document.getElementById('content-count').textContent=filtered.length+' articles'+(q?' matching "'+q+'"':'');
+  const grid=document.getElementById('grid');
+  const skel=document.getElementById('skeleton');
+  if(!filtered.length){
+    skel.style.display='none';grid.style.display='block';
+    grid.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="empty-icon">&#128240;</div><div class="empty-text">No articles found</div><div class="empty-sub">Try a different search or category</div></div>';
+    return;
+  }
+  skel.style.display='none';grid.style.display='grid';
+  grid.innerHTML=filtered.map((a,i)=>{
+    const date=a.published?new Date(a.published).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+    const readMin=Math.max(1,Math.round((a.summary||'').split(' ').length/20));
+    const srcInit=(a.source||'N').charAt(0);
+    return '<div class="card" style="animation-delay:'+Math.min(i*0.04,0.8)+'s">'+
+      '<div class="card-top"><span class="badge '+(BADGE[a.category]||'')+'">'+esc(a.category||'News')+'</span>'+
+      '<span class="card-readtime">&#9202; '+readMin+' min read</span></div>'+
+      '<div class="card-title"><a href="'+esc(a.link||'#')+'" target="_blank" rel="noopener">'+esc(a.title||'Untitled')+'</a></div>'+
+      '<div class="card-summary">'+esc(a.summary||'')+'</div>'+
+      '<div class="card-footer">'+
+        '<span class="card-source"><span class="card-source-icon">'+srcInit+'</span>'+esc(a.source||'Unknown')+'</span>'+
+        '<span class="card-date">'+date+'</span>'+
+        '<div class="card-actions">'+
+          '<button class="card-action" onclick="previewArticle('+i+')" title="Preview">&#128065;</button>'+
+          '<button class="card-action" onclick="window.open(\''+esc(a.link||'#')+'\',\'_blank\')" title="Open">&#8599;</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+function previewArticle(idx){
+  const a=allArticles[idx];if(!a)return;
+  const date=a.published?new Date(a.published).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'';
+  document.getElementById('modal-content').innerHTML=
+    '<span class="badge '+(BADGE[a.category]||'')+' modal-badge">'+esc(a.category||'News')+'</span>'+
+    '<div class="modal-title"><a href="'+esc(a.link||'#')+'" target="_blank">'+esc(a.title||'Untitled')+'</a></div>'+
+    '<div class="modal-meta"><span>'+esc(a.source||'Unknown')+'</span><span>'+date+'</span></div>'+
+    '<div class="modal-body">'+esc(a.summary||'No summary available.')+'</div>'+
+    '<a class="modal-link" href="'+esc(a.link||'#')+'" target="_blank">Read Full Article &#8599;</a>';
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function openAllInCategory(){
+  const q=document.getElementById('search').value.toLowerCase();
+  let filtered=allArticles;
+  if(activeCategory!=='All')filtered=filtered.filter(a=>a.category===activeCategory);
+  if(q)filtered=filtered.filter(a=>(a.title||'').toLowerCase().includes(q));
+  filtered.forEach(a=>{if(a.link)window.open(a.link,'_blank')});
+}
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+async function loadNews(){
+  renderSkeleton();
+  try{
+    const r=await fetch('/api/news');
+    const data=await r.json();
+    if(data.success&&data.articles){
+      allArticles=[];allSources=new Set();
+      for(const[cat,arts]of Object.entries(data.articles)){
+        arts.forEach(a=>{a.category=cat;allArticles.push(a);if(a.source)allSources.add(a.source)});
+      }
+    }
+  }catch(e){}
+  renderSidebar();renderGrid();
+  document.getElementById('f-status').textContent=allArticles.length+' articles loaded';
+  document.getElementById('f-articles').textContent=allArticles.length+' articles';
+  document.getElementById('f-sources').textContent=allSources.size+' sources';
+  document.getElementById('f-updated').textContent='Updated '+new Date().toLocaleTimeString();
+}
+
+document.getElementById('search').addEventListener('input',renderGrid);
+document.getElementById('search').addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.target.value='';renderGrid()}
+});
+loadNews();
+setInterval(loadNews,300000);
+</script>
+</body>
+</html>

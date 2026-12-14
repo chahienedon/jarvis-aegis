@@ -1,0 +1,21 @@
+{
+  "name": "ecc_code-reviewer",
+  "display_name": "code-reviewer",
+  "tier": "analysis",
+  "tier_name": "Analysis",
+  "description": "Code quality and maintainability review",
+  "capabilities": [
+    "code_quality",
+    "best_practices",
+    "regression_detection"
+  ],
+  "when_to_use": "After writing/modifying code, before commits",
+  "ecc_origin": true,
+  "ecc_agent_id": "code-reviewer",
+  "max_concurrent": 3,
+  "timeout_seconds": 300,
+  "retry_attempts": 2,
+  "tools": [
+    "*"
+  ]
+}

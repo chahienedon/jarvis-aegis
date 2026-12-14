@@ -1,0 +1,44 @@
+{
+  "id": "sess_1786147792494_63caff",
+  "task": "say hello",
+  "messages": [],
+  "cost_entries": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 202,
+      "tokens_out": 24,
+      "cost_usd": 0.0,
+      "timestamp": 1786147799.9357128
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 201,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "timestamp": 1786147809.153354
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 201,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "timestamp": 1786147810.7305226
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 201,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "timestamp": 1786147810.8639421
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 805,
+  "total_tokens_out": 24,
+  "created_at": 1786147792.4960005,
+  "updated_at": 1786147810.8639421,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

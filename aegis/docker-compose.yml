@@ -1,0 +1,52 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-server
+    ports:
+      - "11434:11434"
+    environment:
+      # Allocate sufficient memory for the model
+      - OLLAMA_NUM_GPU=1
+    volumes:
+      # Persist models between container runs
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - aegis-network
+
+  aegis:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aegis-app
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      # Point Aegis to the Ollama service on the shared network
+      - OLLAMA_BASE_URL=http://ollama:11434
+    ports:
+      - "8765:8765"
+    volumes:
+      # Persist logs and memory between runs
+      - ./logs:/app/logs
+      - ./memory:/app/memory
+      # Bind-mount tools for live development (optional)
+      - ./tools:/app/tools
+    stdin_open: true
+    tty: true
+    networks:
+      - aegis-network
+    # Run daemon mode by default (reads tasks from stdin if attached)
+    command: ["daemon"]
+
+volumes:
+  ollama-models:
+
+networks:
+  aegis-network:
+    driver: bridge

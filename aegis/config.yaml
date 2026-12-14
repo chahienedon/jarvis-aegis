@@ -1,0 +1,130 @@
+# =============================================================================
+# Aegis — Local System-Administration & Diagnostic Engine
+# Configuration file
+#
+# All paths are resolved RELATIVE to the directory containing this file
+# (unless given as absolute paths). Edit values to suit your environment.
+# =============================================================================
+
+ollama:
+  # Base URL of the local Ollama instance. Offline-first: this should point
+  # at a locally running Ollama server, never a remote endpoint.
+  base_url: "http://localhost:11434"
+  # Path of the generate endpoint appended to base_url.
+  generate_endpoint: "/api/generate"
+  # Target code-capable model. Pull it first with:  ollama pull <model>
+  # NOTE: the default below matches the model currently installed on this host
+  # (see `ollama list`). Change it to whatever your local Ollama has pulled;
+  # Aegis never pulls models on its own.
+  model: "qwen2.5-coder:7b"
+  # Seconds to wait for a full (non-streaming) generation before giving up.
+  timeout_seconds: 120
+  # Low temperature keeps generated administration scripts deterministic.
+  temperature: 0.2
+  # Upper bound on tokens the model may emit per response (num_predict).
+  max_tokens: 2048
+
+# FreeLLMAPI — aggregated free-tier LLM proxy (28 providers, ~4B tokens/month).
+# Install: https://github.com/tashfeenahmed/freellmapi
+# Start:   docker compose up -d   OR   python main.py console  (on port 3001)
+# Then set: aegis model provider freellmapi --api-key <your-unified-key>
+freellmapi:
+  # Base URL of the local FreeLLMAPI proxy (default: port 3001).
+  base_url: "http://localhost:3001/v1"
+  # 'auto' lets FreeLLMAPI's smart router pick the best available model.
+  # Or pin a specific model: gemini-2.5-flash, llama-3.3-70b-versatile, etc.
+  model: "auto"
+  # Unified API key from the FreeLLMAPI dashboard (Keys page).
+  # Set via: aegis model provider freellmapi --api-key <key>
+  api_key: ""
+
+# ZeroGPU — low-cost cloud inference (small/nano models, OpenAI-compatible).
+# Docs: https://docs.zerogpu.ai
+# Dashboard: https://platform.zerogpu.ai/dashboard
+# Then set: aegis model provider zerogpu --api-key <key> --project-id <uuid>
+zerogpu:
+  # Base URL of the ZeroGPU API.
+  base_url: "https://api.zerogpu.ai/v1"
+  # Default model: gpt-oss-120b (117B MoE, reasoning + function calling).
+  # Other options: qwen3-30b-a3b-fp8, llama-3.1-8b-instruct-fast, LFM2.5-1.2B-Thinking
+  model: "gpt-oss-120b"
+  # API key from https://platform.zerogpu.ai/dashboard
+  api_key: ""
+  # Project ID from dashboard → project settings (optional but recommended).
+  project_id: ""
+
+# Venice AI — privacy-focused cloud inference (OpenAI-compatible).
+# Docs: https://docs.venice.ai
+# Model: zai-org-glm-5-2 (GLM 5.2, reasoning + code)
+venice:
+  base_url: "https://api.venice.ai/api/v1"
+  model: "zai-org-glm-5-2"
+  # API key loaded from .env (VENICE_API_KEY). Do not hardcode here.
+  api_key: ""
+
+executor:
+  # Hard wall-clock limit for any single script execution.
+  timeout_seconds: 30
+  # How many times the self-correction loop may re-ask the LLM to fix a script
+  # before Aegis gives up on a task.
+  max_correction_attempts: 3
+  # Directory for transient generated scripts. null -> system temp dir.
+  temp_dir: null
+  # Interpreter used to run generated Python. null -> the interpreter running
+  # Aegis (sys.executable). On Windows, Bash scripts require a bash on PATH.
+  python_executable: null
+  bash_executable: null
+
+security:
+  # Master switch for the human-in-the-loop guard. When true, any generated
+  # command matching a destructive keyword halts for [Y/N] terminal approval.
+  require_approval: true
+  # When true, approval prompts are auto-accepted (UNATTENDED / DANGEROUS).
+  # Intended only for fully sandboxed automation. Leave false in production.
+  auto_approve: false
+  # Case-insensitive substrings that mark a command as potentially destructive.
+  # Extend this list to match your environment's risk profile.
+  destructive_keywords:
+    - "rm -rf"
+    - "rm -fr"
+    - "rmdir /s"
+    - "del /s"
+    - "del /q"
+    - "format "
+    - "mkfs"
+    - "fdisk"
+    - "diskpart"
+    - "shutdown"
+    - "reboot"
+    - "halt"
+    - "> /dev/sd"
+    - "of=/dev/sd"
+    - ":(){:|:&};:"          # classic fork bomb
+    - "remove-item -recurse"
+    - "remove-item -force"
+    - "get-childitem | remove-item"
+    - "format-volume"
+    - "clear-disk"
+    - "truncate -s 0"
+    - "chmod -r 777 /"
+    - "chown -r"
+
+paths:
+  # Directory holding dynamically synthesized + built-in tool modules.
+  tools_dir: "tools"
+  # Local JSON index used by the memory subsystem to store/retrieve tools.
+  memory_file: "memory/tools_index.json"
+  # Rolling log file.
+  log_file: "logs/aegis.log"
+  # Session log: records every request, outcome, tool used, and timing.
+  session_log_file: "memory/session_log.json"
+  # Daily digest: per-day summary of requests, successes, new tools, errors.
+  digest_dir: "memory/digests"
+  # Tool versions: backup directory for previous tool versions.
+  tool_versions_dir: "memory/tool_versions"
+  # Experience store: task/solution pairs for semantic reuse.
+  experience_file: "memory/experiences.json"
+
+logging:
+  # One of: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"

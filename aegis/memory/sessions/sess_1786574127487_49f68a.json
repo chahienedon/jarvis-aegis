@@ -1,0 +1,23 @@
+{
+  "id": "sess_1786574127487_49f68a",
+  "task": "hi",
+  "messages": [],
+  "cost_entries": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 200,
+      "tokens_out": 0,
+      "cost_usd": 0.0,
+      "timestamp": 1786574127.8773508
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 200,
+  "total_tokens_out": 0,
+  "created_at": 1786574127.488023,
+  "updated_at": 1786574127.8773508,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

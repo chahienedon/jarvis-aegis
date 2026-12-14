@@ -1,0 +1,74 @@
+{
+  "schema": "v1",
+  "id": "jarvis",
+  "name": "J.A.R.V.I.S",
+  "category": "Themed & Unique",
+  "description": "Dark futuristic AI operations console — deep space canvas with amber accent glows, engineered precision, and real-time data density. Native and only mode: dark.",
+  "source": "https://github.com/nexu-io/open-design",
+  "files": ["DESIGN.md", "tokens.css"],
+  "usage": {
+    "read_order": ["DESIGN.md", "tokens.css"],
+    "highlights": [
+      "Amber accent on near-black canvas",
+      "JetBrains Mono for all data/code",
+      "Space Grotesk for UI labels",
+      "Three-surface depth system",
+      "8-level text hierarchy",
+      "HUD-inspired compact spacing"
+    ],
+    "do": [
+      "Use amber sparingly for accents, controls, and active states",
+      "Prefer 8px spacing grid",
+      "Keep backgrounds in the #0a-0d range",
+      "Use JetBrains Mono for all console output and data"
+    ],
+    "avoid": [
+      "Light backgrounds — there is no light mode",
+      "Colorful UI outside amber accents",
+      "Large border radii on data-dense components"
+    ]
+  },
+  "componentsManifest": {
+    "theme": {
+      "colors": {
+        "bg": "#0a0b0d",
+        "surface": "#0d0f12",
+        "accent": "#E8A33D",
+        "fg": "#EDEEF0"
+      },
+      "font": {
+        "display": "Space Grotesk",
+        "body": "Space Grotesk",
+        "mono": "JetBrains Mono"
+      },
+      "dark": true
+    },
+    "components": [
+      {
+        "name": "Bar",
+        "description": "Top title bar with traffic lights and controls",
+        "tokenPrefix": "bar"
+      },
+      {
+        "name": "Rail",
+        "description": "Left navigation rail and right vitals panel",
+        "tokenPrefix": "rail"
+      },
+      {
+        "name": "Card",
+        "description": "Content card with header and body sections",
+        "tokenPrefix": "task"
+      },
+      {
+        "name": "Prompt",
+        "description": "Input prompt with toolbar and run button",
+        "tokenPrefix": "prompt"
+      }
+    ]
+  },
+  "craft": {
+    "designer": "AEGIS + Open Design",
+    "tokensFile": "tokens.css",
+    "description": "Canonical J.A.R.V.I.S Operator Console design system"
+  }
+}

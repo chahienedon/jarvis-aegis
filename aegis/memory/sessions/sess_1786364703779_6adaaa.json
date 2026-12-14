@@ -1,0 +1,30 @@
+{
+  "id": "sess_1786364703779_6adaaa",
+  "task": "2+2?",
+  "messages": [],
+  "cost_entries": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 201,
+      "tokens_out": 5,
+      "cost_usd": 0.0,
+      "timestamp": 1786364745.4436429
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "tokens_in": 201,
+      "tokens_out": 497,
+      "cost_usd": 0.0,
+      "timestamp": 1786376894.1914327
+    }
+  ],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 402,
+  "total_tokens_out": 502,
+  "created_at": 1786364703.7796018,
+  "updated_at": 1786376894.1914327,
+  "parent_id": null,
+  "forked_from": null,
+  "tags": [],
+  "metadata": {}
+}

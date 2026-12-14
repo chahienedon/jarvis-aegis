@@ -1,0 +1,63 @@
+{
+  "policies": [
+    {
+      "tool_name": "rm_rf",
+      "action": "deny",
+      "scope": "global",
+      "priority": 0
+    },
+    {
+      "tool_name": "rm_rf",
+      "action": "allow",
+      "scope": "agent",
+      "priority": 10
+    },
+    {
+      "tool_name": "custom_tool",
+      "action": "allow",
+      "scope": "group",
+      "priority": 5
+    }
+  ],
+  "profiles": {
+    "safe": {
+      "name": "safe",
+      "tools": {
+        "sys_info": "allow",
+        "list_files": "allow"
+      },
+      "description": "Read-only system information tools that pose minimal risk."
+    },
+    "standard": {
+      "name": "standard",
+      "tools": {
+        "run_code": "allow",
+        "web_search": "allow"
+      },
+      "description": "General-purpose tools with moderate capabilities."
+    },
+    "dangerous": {
+      "name": "dangerous",
+      "tools": {
+        "sys_info": "allow"
+      },
+      "description": "owner-gated"
+    },
+    "restricted": {
+      "name": "restricted",
+      "tools": {
+        "delete_file": "deny",
+        "format_disk": "deny"
+      },
+      "description": "Destructive tools that are denied by default."
+    },
+    "custom": {
+      "name": "custom",
+      "tools": {
+        "tool_a": "allow",
+        "tool_b": "deny"
+      },
+      "description": "Custom profile"
+    }
+  }
+}

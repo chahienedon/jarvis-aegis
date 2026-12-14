@@ -1,0 +1,21 @@
+{
+  "name": "ecc_security-reviewer",
+  "display_name": "security-reviewer",
+  "tier": "analysis",
+  "tier_name": "Analysis",
+  "description": "Vulnerability detection and security auditing",
+  "capabilities": [
+    "vulnerability_scanning",
+    "owasp_top10",
+    "secret_detection"
+  ],
+  "when_to_use": "Before commits, sensitive code changes, security audits",
+  "ecc_origin": true,
+  "ecc_agent_id": "security-reviewer",
+  "max_concurrent": 3,
+  "timeout_seconds": 300,
+  "retry_attempts": 2,
+  "tools": [
+    "*"
+  ]
+}

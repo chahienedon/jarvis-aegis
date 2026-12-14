@@ -1,0 +1,21 @@
+{
+  "name": "ecc_planner",
+  "display_name": "planner",
+  "tier": "core",
+  "tier_name": "Core",
+  "description": "Implementation planning for complex features and refactoring",
+  "capabilities": [
+    "planning",
+    "task_decomposition",
+    "milestone_tracking"
+  ],
+  "when_to_use": "Complex feature requests, refactoring, architectural decisions",
+  "ecc_origin": true,
+  "ecc_agent_id": "planner",
+  "max_concurrent": 3,
+  "timeout_seconds": 300,
+  "retry_attempts": 2,
+  "tools": [
+    "*"
+  ]
+}

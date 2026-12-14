@@ -1,0 +1,15 @@
+{
+  "id": "sess_1785112564599_8b219e",
+  "task": "Forked task",
+  "messages": [],
+  "cost_entries": [],
+  "total_cost_usd": 0.0,
+  "total_tokens_in": 0,
+  "total_tokens_out": 0,
+  "created_at": 1785112564.5996277,
+  "updated_at": 1785112564.5996277,
+  "parent_id": null,
+  "forked_from": "sess_1785112525823_bf0d33",
+  "tags": [],
+  "metadata": {}
+}
